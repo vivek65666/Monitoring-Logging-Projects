@@ -47,7 +47,7 @@ flowchart LR
     A[Python Flask App] --> B[Docker]
     B --> C[Kubernetes]
     A --> D[JSON Logs]
-    A --> E[/metrics]
+    A --> E["/metrics"]
     E --> F[Prometheus]
     F --> G[Grafana]
     D --> H[Promtail]
