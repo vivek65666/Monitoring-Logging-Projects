@@ -36,3 +36,4 @@ See the `screenshots/` folder.
 ```bash
 docker compose down
 ```
+![Nginx load balancing and failover test](screenshots/nginx-load-balancer.webp)
