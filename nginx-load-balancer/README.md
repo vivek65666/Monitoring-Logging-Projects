@@ -37,3 +37,26 @@ See the `screenshots/` folder.
 docker compose down
 ```
 ![Nginx load balancing and failover test](screenshots/nginx-load-balancer.webp)
+
+## Packet-level analysis (tcpdump and Wireshark)
+
+I captured traffic inside the Nginx container's network namespace with tcpdump
+and analysed it in Wireshark, while running the round-robin and failover tests.
+
+**Normal request**
+- Client connects to Nginx (172.30.0.4:80) with a normal TCP 3-way handshake.
+- Nginx opens a second, separate TCP connection to a backend (app2, 172.30.0.2:8080)
+  and forwards `GET /work`.
+- The backend returns `200 OK` (JSON) and Nginx passes it back to the client.
+
+**Failover (app1 stopped)**
+- Nginx kept sending SYN packets to app1 (172.30.0.3:8080) and received no SYN-ACK.
+- The SYN was retransmitted about once per second, which explains why the first
+  request after a failure is slower.
+- The `X-Upstream` response header listed two upstreams (`172.30.0.3:8080, 172.30.0.2:8080`),
+  showing Nginx tried app1, failed, and retried on app2. Clients still got `200 OK`.
+
+**Note:** packets flagged as retransmissions less than 1 ms apart were duplicate
+captures, not real retransmissions.
+
+Screenshots: `screenshots/wireshark-normal-request.png`, `screenshots/wireshark-app1-down.png`
