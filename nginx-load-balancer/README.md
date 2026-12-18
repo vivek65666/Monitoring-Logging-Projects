@@ -59,4 +59,5 @@ and analysed it in Wireshark, while running the round-robin and failover tests.
 **Note:** packets flagged as retransmissions less than 1 ms apart were duplicate
 captures, not real retransmissions.
 
-Screenshots: `screenshots/wireshark-normal-request.png`, `screenshots/wireshark-app1-down.png`
+![Normal request: handshake, GET /work, 200 OK](screenshots/wireshark-normal-request.png)
+![SYN retransmissions to stopped app1](screenshots/wireshark-app1-down.png)
